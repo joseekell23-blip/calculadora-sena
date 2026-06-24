@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora de Áreas y Volúmenes</title>
+
+<style>
+
+*{
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #d9f0ff;
+    margin: 0;
+    padding: 30px;
+}
+
+.contenedor{
+    display: flex;
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.info{
+    width: 250px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+}
+
+.info h3{
+    margin-top: 0;
+    color: #005b96;
+}
+
+.calculadora{
+    flex: 1;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align: center;
+    color: #005b96;
+}
+
+.subtitulo{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+label{
+    font-weight: bold;
+}
+
+input,
+select{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+button{
+    background-color: #4da6ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+button:hover{
+    background-color: #3399ff;
+}
+
+#resultado{
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="info">
+        <h3>SENA</h3>
+        <p>
+            Calculadora de Áreas y Volúmenes
+            desarrollada por
+            <strong>Jose Cinitave</strong>.
+        </p>
+
+        <p>
+            Esta herramienta permite calcular
+            áreas, perímetros y volúmenes de
+            figuras geométricas básicas.
+        </p>
+    </div>
+
+    <div class="calculadora">
+
+        <h1>Calculadora de Áreas y Volúmenes</h1>
+
+        <div class="subtitulo">
+            Jose Cinitave (SENA)
+        </div>
+
+        <label>Seleccione una figura:</label>
+
+        <select id="figura">
+            <option value="cuadrado">Cuadrado</option>
+            <option value="rectangulo">Rectángulo</option>
+            <option value="circulo">Círculo</option>
+            <option value="cubo">Cubo</option>
+            <option value="prisma">Prisma Rectangular</option>
+            <option value="esfera">Esfera</option>
+        </select>
+
+        <label>Valor 1:</label>
+        <input type="number" id="valor1">
+
+        <label>Valor 2:</label>
+        <input type="number" id="valor2">
+
+        <label>Valor 3 (si aplica):</label>
+        <input type="number" id="valor3">
+
+        <button onclick="calcular()">Calcular</button>
+
+        <div id="resultado"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let figura = document.getElementById("figura").value;
+
+let v1 = parseFloat(document.getElementById("valor1").value) || 0;
+let v2 = parseFloat(document.getElementById("valor2").value) || 0;
+let v3 = parseFloat(document.getElementById("valor3").value) || 0;
+
+let resultado = "";
+
+if(figura === "cuadrado"){
+
+    let area = v1 * v1;
+    let perimetro = 4 * v1;
+
+    resultado =
+    "Área: " + area + " cm²<br>" +
+    "Perímetro: " + perimetro + " cm";
+}
+
+else if(figura === "rectangulo"){
+
+    let area = v1 * v2;
+    let perimetro = 2 * (v1 + v2);
+
+    resultado =
+    "Área: " + area + " cm²<br>" +
+    "Perímetro: " + perimetro + " cm";
+}
+
+else if(figura === "circulo"){
+
+    let area = Math.PI * Math.pow(v1,2);
+    let perimetro = 2 * Math.PI * v1;
+
+    resultado =
+    "Área: " + area.toFixed(2) + " cm²<br>" +
+    "Perímetro: " + perimetro.toFixed(2) + " cm";
+}
+
+else if(figura === "cubo"){
+
+    let volumen = Math.pow(v1,3);
+
+    resultado =
+    "Volumen: " + volumen.toFixed(2) + " cm³";
+}
+
+else if(figura === "prisma"){
+
+    let volumen = v1 * v2 * v3;
+
+    resultado =
+    "Volumen: " + volumen.toFixed(2) + " cm³";
+}
+
+else if(figura === "esfera"){
+
+    let volumen = (4/3) * Math.PI * Math.pow(v1,3);
+
+    resultado =
+    "Volumen: " + volumen.toFixed(2) + " cm³";
+}
+
+document.getElementById("resultado").innerHTML = resultado;
+
+}
+
+</script>
+
+</body>
+</html>
